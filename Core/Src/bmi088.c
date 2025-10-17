@@ -15,9 +15,11 @@ void bmi088_read_byte(uint8_t *rx_data,uint8_t length) {
         HAL_Delay(1);
     }
 }
-void bmi088_write_reg(uint8_t reg, uint8_t data)
-{
-
+void bmi088_write_reg(uint8_t reg, uint8_t data){
+  uint8_t tx_buffer[2];
+    tx_buffer[0]=reg&0x7f;
+    tx_buffer[1]=data;
+    HAL_SPI_Transmit(&hspi1,tx_buffer,2,1000);
 }
 void BMI088_ACCEL_NS_L() {
     HAL_GPIO_WritePin(CS1_ACCEL_GPIO_Port, CS1_ACCEL_Pin, GPIO_PIN_RESET);
